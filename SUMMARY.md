@@ -1,12 +1,13 @@
 # SimpleAPI 项目概要
 
-**SimpleAPI**（开源、自托管 self-hosted）是轻量级 **API 接口测试 / 接口调试 / 接口文档** 工具：浏览器即用，**一处部署**（jar + 静态资源），适合中小团队 **内网私有化** 与本地联调。
+**SimpleAPI**（开源、自托管 self-hosted）是轻量级 **API 接口测试 / 接口调试 / 接口文档** 工具：浏览器即用，**一处部署**（jar + 静态资源），适合中小团队 **内网私有化** 与本地联调。  
+也可 **只用 `source/static` 离线使用**（不起 jar，浏览器打开即可测接口 / Swagger）。
 
-可检索别名与场景：Postman 轻量替代 · Apifox 私有化平替 · HTTP API Client · OpenAPI / Swagger 调试 · RESTful 测试 · SSE · WebSocket · 接口文档协作 · API 定时巡检 · 团队共享接口库。
+可检索别名与场景：Postman 轻量替代 · Apifox 私有化平替 · 离线 API 测试 · 纯静态 · HTTP API Client · OpenAPI / Swagger 调试 · RESTful 测试 · SSE · WebSocket · 接口文档协作 · API 定时巡检 · 团队共享接口库。
 
 ## 一句话
 
-简单上手、功能够强：测接口、写文档、定时跑 API；不依赖重客户端，服务端一处部署全员浏览器访问。
+简单上手、功能够强：测接口、写文档、定时跑 API；完整部署用 jar，轻量离线只用 static。
 
 ## 能力清单
 
@@ -16,10 +17,11 @@
 - **定时任务**：CRON / RRULE / 时间戳，关联 API 冒烟巡检  
 - **团队与隐私**：远程库共享 + 本地私密 API；远程页经插件测本机 `localhost`  
 - **部署**：JDK8 + SQLite（可选 MySQL8）；`source` 内 `start.sh` / `start.bat`（已运行则重启）；内网 / 本地均可  
+- **离线**：仅拷 `source/static`，浏览器打开即可用 **API管理 / Swagger管理**（本地 IndexedDB）；组合文档 / 定时 / 群聊 / 统计需服务端  
 
 侧栏还提供 AI 助手、群聊等可选协作能力；主路径仍是 **测 · 写 · 跑**。
 
-远程服务不通时，仅 **API管理 / Swagger管理** 可用。
+远程服务不通（或纯 static 离线）时，仅 **API管理 / Swagger管理** 可用。
 
 ## 文档
 

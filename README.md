@@ -1,9 +1,10 @@
 # SimpleAPI · 轻量开源 API 接口测试与文档工具
 
 **SimpleAPI** 是面向中小团队的 **浏览器端 API 调试 / 接口测试 / 接口文档** 工作台：  
-**一处部署、开箱即用**，覆盖 HTTP(S) · SSE · WebSocket，支持 **OpenAPI / Swagger 联调**、组合文档、定时巡检；可 **内网私有化** 与本地部署。
+**一处部署、开箱即用**，覆盖 HTTP(S) · SSE · WebSocket，支持 **OpenAPI / Swagger 联调**、组合文档、定时巡检；可 **内网私有化** 与本地部署。  
+也可 **只用 `source/static` 离线使用**（浏览器打开即可测接口，无需起 jar）。
 
-> 关键词：API 测试 · 接口调试 · Postman / Apifox 轻量替代 · 私有化部署 · OpenAPI · Swagger · RESTful · SSE · WebSocket · 接口文档 · 定时任务 · 团队协作 · 自托管 self-hosted
+> 关键词：API 测试 · 接口调试 · Postman / Apifox 轻量替代 · 私有化部署 · 离线使用 · 纯静态 · OpenAPI · Swagger · RESTful · SSE · WebSocket · 接口文档 · 定时任务 · 团队协作 · 自托管 self-hosted
 
 左侧导航（与产品壳层一致）：  
 API管理 → Swagger管理 → 组合文档 → 定时任务 → AI助手 → 群聊 → 配置 → 使用帮助；底栏 **数据统计**。
@@ -15,8 +16,9 @@ API管理 → Swagger管理 → 组合文档 → 定时任务 → AI助手 → �
 - 需要 **内网 / 私有化** 的接口联调，不想上云、不想买企业版  
 - 想要 **比 Postman / Apifox 更轻、更好部署** 的团队 API 工具  
 - 日常要做 **HTTP / SSE / WebSocket** 调试、**Swagger 临时试调**、接口文档沉淀与定时冒烟  
+- 只想拷一份前端 **离线测接口**，连 jar 都不想起  
 
-一句话：**简单上手，功能够强；jar + 静态资源即可跑起来。**
+一句话：**简单上手，功能够强；完整部署用 jar，轻量离线只用 static。**
 
 ---
 
@@ -42,6 +44,7 @@ API管理 → Swagger管理 → 组合文档 → 定时任务 → AI助手 → �
 |------|:---------:|----------|
 | HTTP / SSE / WebSocket 一站调试 | ✅ | SSE/WS 因工具而异 |
 | 浏览器使用 + **私有化 / 内网一键部署** | ✅ | 私有化多为企业版或客户端 |
+| **纯 static 离线测接口**（不起服务） | ✅ | 多数需客户端或后端 |
 | 组合文档 + 协同 | ✅ | 多数偏只读文档 |
 | 定时跑 API 巡检 | ✅ | 常需付费 Monitor 或另写脚本 |
 | 远程页面测本机 localhost | ✅ 插件 | 通常依赖本地客户端 |
@@ -76,16 +79,28 @@ API管理 → Swagger管理 → 组合文档 → 定时任务 → AI助手 → �
 
 ---
 
-## 快速部署（私有化 / 本地）
+## 两种用法
 
-### 下载
+| 方式 | 你需要什么 | 能做什么 |
+|------|------------|----------|
+| **只用 static（离线）** | `source/static` 目录 | **API管理**、**Swagger管理**；数据在浏览器本地（IndexedDB）。组合文档 / 定时 / 群聊 / 统计需服务端，会提示不可用 |
+| **完整部署（jar）** | `source` 全量 + JDK8 | 团队远程库、组合文档、定时巡检、群聊、数据统计等全能力 |
+
+### 离线：只用 static
+
+把 `source/static` 拷走，用浏览器打开 `index.html` 即可（也可任意静态服务器托管该目录）。  
+适合单机联调、演示、无 JDK 环境。
+
+> 部分浏览器对 `file://` 下模块加载有限制；若打不开，用任意静态服务托管 `static` 即可，例如：`npx serve static` 或 Python `python3 -m http.server`。
+
+### 完整部署：下载与启动
 
 - GitHub：[https://github.com/fushengruomengzhang/SimpleAPI](https://github.com/fushengruomengzhang/SimpleAPI)  
 - Gitee：[https://gitee.com/fusheng_zhang/SimpleAPI](https://gitee.com/fusheng_zhang/SimpleAPI)  
 
 `source` 目录含：`scmp.jar`、`lib/`、`sqlit-db.db`、`static`、启动脚本 `start.sh` / `start.bat`。
 
-### 推荐启动（JDK 8）
+#### 推荐启动（JDK 8）
 
 进入 `source` 目录后执行脚本即可：**若已在运行则先结束再重启。**
 
@@ -100,7 +115,7 @@ cd source
 start.bat
 ```
 
-### 手动启动（可选）
+#### 手动启动（可选）
 
 ```shell
 java -jar scmp.jar \
@@ -116,7 +131,7 @@ java -jar .\scmp.jar --db.type=sqlit --sqlit.path=./sqlit-db.db --project.locati
 
 默认库为 **SQLite**，也支持 **MySQL 8**（更稳，可邮件联系配置）。
 
-### 访问
+#### 访问（完整部署）
 
 [http://127.0.0.1:3500/scmp/static/index.html#/request/api](http://127.0.0.1:3500/scmp/static/index.html#/request/api)
 
