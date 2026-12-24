@@ -131,6 +131,10 @@ java -jar .\scmp.jar --db.type=sqlit --sqlit.path=./sqlit-db.db --project.locati
 
 默认库为 **SQLite**，也支持 **MySQL 8**（更稳，可邮件联系配置）。
 
+### 服务地址配置
+
+找到 `source/static/public.scmp.config.js`,修改 baseUrl 和 socketUrl
+
 #### 访问（完整部署）
 
 [http://127.0.0.1:3500/scmp/static/index.html#/request/api](http://127.0.0.1:3500/scmp/static/index.html#/request/api)
