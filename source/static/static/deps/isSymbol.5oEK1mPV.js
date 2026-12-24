@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./isObject.DTkV_h2J.js";var n=`[object Symbol]`;function r(r){return typeof r==`symbol`||e(r)&&t(r)==n}export{r as t};
