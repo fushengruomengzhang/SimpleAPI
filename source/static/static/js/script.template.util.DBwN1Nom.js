@@ -1,0 +1,4 @@
+var e=new URL(`tampermonkey.script.qeylrIDk.js`,import.meta.url).href,t=new URL(`sandbox.script.templage.B3xaS7AN.js`,import.meta.url).href;function n(e){return fetch(t).then(e=>e.text()).then(t=>String(t).split(/^\/\/ -{5,}.*$/m).map(e=>e.trim()).filter(Boolean).slice(0,e?4:3).join(`
+
+`))}function r(t=[]){let n=`// @match        ${new URL(location.href).host+`/*`}`,r=`// @match        ${t.join(`/*
+// @match        `)}`,i=`'${t.join(`', '`)}'`;return fetch(e).then(e=>e.text()).then(e=>(e=e.replace("`{{serverMatch}}`",n),e=e.replace("`{{hostMatch}}`",r),e=e.replace("`{{headerHosts}}`",i),e))}export{n,r as t};
